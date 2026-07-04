@@ -877,11 +877,11 @@
                 <!-- Resin Art Gallery Items -->
                 <div class="gallery-item" data-category="resin">
                     <div class="gallery-image">
-                        <img src="artwork/Paintings/Floral1.heic" alt="Resin Floral Art">
+                        <img src="artwork/Paintings/Floral1.jpg" alt="Resin Floral Art">
                         <div class="gallery-overlay">
                             <h3>Resin Floral Art</h3>
                             <p>Resin Art</p>
-                            <a href="#" class="btn-details view-fullscreen" data-src="artwork/Paintings/Floral1.heic" data-type="image">View Fullscreen</a>
+                            <a href="#" class="btn-details view-fullscreen" data-src="artwork/Paintings/Floral1.jpg" data-type="image">View Fullscreen</a>
                         </div>
                     </div>
                 </div>
@@ -1140,21 +1140,9 @@
 
         try {
 
-            // Try to load from Google Sheets first, fallback to local configuration
+            // Use local collection data directly (Google Sheet is private/not accessible)
+            let collectionData = getLocalCollectionData();
 
-            let collectionData = await loadFromGoogleSheets();
-
-            
-
-            if (!collectionData || collectionData.length === 0) {
-
-                console.log('Google Sheets failed, using local data');
-
-                // Fallback to local folder configuration
-
-                collectionData = getLocalCollectionData();
-
-            }
 
 
 
@@ -1762,7 +1750,7 @@
             { image: 'artwork/Crochet/20260306_111201.jpg', name: 'Classic Crochet Bag', category: 'CROCHET', price: '₹4500', status: 'available', buttonText: 'View Purse', buttonClass: 'btn-primary', description: 'Classic crochet bag with traditional patterns and modern functionality' },
             
             // Resin Art - Available (using existing images as examples)
-            { image: 'artwork/Paintings/Floral1.heic', name: 'Resin Floral Art', category: 'RESIN', price: '₹3500', status: 'available', buttonText: 'View Art', buttonClass: 'btn-primary', description: 'Beautiful resin art with preserved floral elements and glossy finish' },
+            { image: 'artwork/Paintings/Floral1.jpg', name: 'Resin Floral Art', category: 'RESIN', price: '₹3500', status: 'available', buttonText: 'View Art', buttonClass: 'btn-primary', description: 'Beautiful resin art with preserved floral elements and glossy finish' },
             { image: 'artwork/Paintings/Abstract_eye.jpg', name: 'Resin Abstract', category: 'RESIN', price: '₹4000', status: 'available', buttonText: 'View Art', buttonClass: 'btn-primary', description: 'Abstract resin art piece with unique patterns and vibrant colors' },
             { image: 'artwork/Paintings/Landscape2.jpg', name: 'Resin Landscape', category: 'RESIN', price: '₹4500', status: 'available', buttonText: 'View Art', buttonClass: 'btn-primary', description: 'Stunning resin landscape art with depth and clarity effects' },
             
@@ -1786,7 +1774,7 @@
 
             { image: 'artwork/Paintings/Eye.jpg', name: 'Realistic Eye', category: 'HANDMADE PAINTING', price: '₹4500', status: 'available', buttonText: 'View Masterpiece', buttonClass: 'btn-primary', description: 'Hyper-realistic eye painting with incredible detail and depth' },
 
-            { image: 'artwork/Paintings/Floral1.heic', name: 'Floral Beauty', category: 'HANDMADE PAINTING', price: '₹4000', status: 'available', buttonText: 'View Masterpiece', buttonClass: 'btn-primary', description: 'Delicate floral composition celebrating natural beauty and elegance' },
+            { image: 'artwork/Paintings/Floral1.jpg', name: 'Floral Beauty', category: 'HANDMADE PAINTING', price: '₹4000', status: 'available', buttonText: 'View Masterpiece', buttonClass: 'btn-primary', description: 'Delicate floral composition celebrating natural beauty and elegance' },
 
             { image: 'artwork/Paintings/Floral3.jpg', name: 'Garden Florals', category: 'HANDMADE PAINTING', price: '₹3500', status: 'available', buttonText: 'View Masterpiece', buttonClass: 'btn-primary', description: 'Vibrant garden floral arrangement with fresh spring colors' },
 
